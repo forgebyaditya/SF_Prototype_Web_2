@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spring Fest 2027 • IIT Kharagpur</title>
+  <meta name="description" content="Spring Fest, IIT Kharagpur — The Spring Festival edition, 22–25 January 2027.">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body id="home">
+
+  <!-- Intro preloader: lantern ring, cycling messages, embers, doors -->
+  <div id="preloader" role="status" aria-label="Loading Spring Fest">
+    <canvas id="preCanvas" aria-hidden="true"></canvas>
+    <div class="pre-door left" aria-hidden="true"></div>
+    <div class="pre-door right" aria-hidden="true"></div>
+    <div class="pre-flash" aria-hidden="true"></div>
+    <div class="pre-content">
+      <div class="pre-glow" aria-hidden="true"></div>
+      <div id="preRing" class="pre-ring" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="pre-disc"><img src="sf-emblem.png" alt="" class="pre-emblem"></div>
+      </div>
+      <p class="pre-count"><span id="preCount">0</span>%</p>
+      <p id="preMsg" class="pre-msg">Lighting the lanterns…</p>
+    </div>
+  </div>
+  <button id="skipIntro" class="skip-btn" type="button">Skip intro (Esc)</button>
+
+  <!-- Header / Navbar -->
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="brand" aria-label="Spring Fest home">
+      <img id="brandLogo" src="sf-logo-dark.png" alt="Spring Fest, IIT Kharagpur">
+    </a>
+    <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#events">Events</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+      <a href="#register" class="nav-cta">Register</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch theme">
+      <span id="themeLabel">Light</span> mode
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow">IIT KHARAGPUR PRESENTS</p>
+        <h1 class="hero-title"><img id="heroWordmark" class="hero-wordmark" src="sf-hero-dark.png" alt="Spring Fest 67th Edition, 22–25 Jan"></h1>
+        <h2 class="hero-sub">The Spring Festival · 67th Edition</h2>
+        <p class="hero-tagline">Lanterns, drums and four nights of music, drama, dance and fashion.</p>
+        <p class="hero-meta">22 – 25 January 2027 &nbsp;·&nbsp; IIT Kharagpur, West Bengal</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#register">Register Now</a>
+          <a class="btn btn-ghost" href="#schedule">View schedule</a>
+        </div>
+        <div class="countdown" aria-label="Countdown to the festival">
+          <div><b id="cdDays">00</b><span>days</span></div>
+          <div><b id="cdHours">00</b><span>hours</span></div>
+          <div><b id="cdMins">00</b><span>minutes</span></div>
+          <div><b id="cdSecs">00</b><span>seconds</span></div>
+        </div>
+        <p class="fine">Student concept · sample dates and programme</p>
+      </div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to about">↓</a>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section about reveal">
+      <div class="about-text">
+        <p class="kicker">ABOUT THE FEST</p>
+        <h2>From street plays to star nights</h2>
+        <p>At IIT Kharagpur's annual cultural festival, a crowd can become the stage for a street play. A few hours later, everyone heads to the open-air theatre for a concert.</p>
+        <p>Our Lunar New Year edition brings lanterns, calligraphy and a dragon procession to a four-day programme of music, dance, drama, quizzing and fashion.</p>
+        <div class="fact-row">
+          <div><b>1960</b><span>Established</span></div>
+          <div><b>4</b><span>Days</span></div>
+          <div><b>10+</b><span>Competitions</span></div>
+        </div>
+        <a class="link" href="https://springfest.in/gallery" target="_blank" rel="noopener">Official gallery ↗</a>
+      </div>
+      <figure class="tilt-card">
+        <img src="stage.png" alt="Stage lights and confetti above a Spring Fest concert">
+        <figcaption>Spring Fest · Illustrated Daily News</figcaption>
+      </figure>
+    </section>
+
+    <!-- Schedule -->
+    <section id="schedule" class="section reveal">
+      <p class="kicker">22 – 25 JANUARY · IST</p>
+      <h2>Festival schedule</h2>
+      <div class="day-tabs" role="tablist" aria-label="Choose a day">
+        <button class="day-tab active" role="tab" aria-selected="true" data-day="day1">22 Jan</button>
+        <button class="day-tab" role="tab" aria-selected="false" data-day="day2">23 Jan</button>
+        <button class="day-tab" role="tab" aria-selected="false" data-day="day3">24 Jan</button>
+        <button class="day-tab" role="tab" aria-selected="false" data-day="day4">25 Jan</button>
+      </div>
+      <div id="scheduleList" class="schedule-list" aria-live="polite"></div>
+    </section>
+
+    <!-- Events -->
+    <section id="events" class="section reveal">
+      <p class="kicker">COMPETITIONS & PRO-NITES</p>
+      <h2>Explore events</h2>
+      <div id="filters" class="filters" role="group" aria-label="Filter events by genre"></div>
+      <div id="eventsGrid" class="events-grid"></div>
+    </section>
+
+    <!-- Gallery / Socials -->
+    <section id="gallery" class="section reveal">
+      <p class="kicker">MOMENTS</p>
+      <h2>Catch the Spring Fest spirit</h2>
+      <div class="gallery-grid">
+        <a class="gallery-tile" href="https://springfest.in/gallery" target="_blank" rel="noopener"><span>Gallery</span></a>
+        <a class="gallery-tile" href="https://springfest.in/aftermovie" target="_blank" rel="noopener"><span>Aftermovies</span></a>
+        <a class="gallery-tile" href="https://springfest.in/artist" target="_blank" rel="noopener"><span>Artists</span></a>
+        <a class="gallery-tile" href="https://www.instagram.com/iitkgp.springfest/" target="_blank" rel="noopener"><span>Instagram</span></a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section reveal">
+      <p class="kicker">FAQ</p>
+      <h2>Before you arrive</h2>
+      <details>
+        <summary>Is this the official registration page?</summary>
+        <p>No. This student demo checks your details in your browser. Visit <a href="https://springfest.in/" target="_blank" rel="noopener">Spring Fest</a> for official registration and dates.</p>
+      </details>
+      <details>
+        <summary>Can I enter as a team?</summary>
+        <p>Choose Team in the demo form. Check team sizes and eligibility in the <a href="https://springfest.in/events" target="_blank" rel="noopener">official event rules</a>.</p>
+      </details>
+      <details>
+        <summary>Where can I check accommodation?</summary>
+        <p>Open Accommodation on the <a href="https://springfest.in/accommodation" target="_blank" rel="noopener">festival website</a> for current arrangements.</p>
+      </details>
+    </section>
+
+    <!-- Registration -->
+    <section id="register" class="section reveal">
+      <p class="kicker">PARTICIPANT REGISTRATION</p>
+      <h2>Register for an event</h2>
+      <p class="muted">Demo only. No data is sent or saved, and no pass is issued.</p>
+
+      <form id="regForm" novalidate class="reg-form">
+        <div class="field">
+          <label for="fName">Full name</label>
+          <input id="fName" name="name" type="text" maxlength="100" autocomplete="name">
+          <small class="err" data-for="fName"></small>
+        </div>
+        <div class="field">
+          <label for="fEmail">Email</label>
+          <input id="fEmail" name="email" type="email" maxlength="100" autocomplete="email">
+          <small class="err" data-for="fEmail"></small>
+        </div>
+        <div class="field">
+          <label for="fPhone">Mobile (10 digits)</label>
+          <input id="fPhone" name="phone" type="tel" maxlength="10" inputmode="numeric" autocomplete="tel">
+          <small class="err" data-for="fPhone"></small>
+        </div>
+        <div class="field">
+          <label for="fCollege">College or institute</label>
+          <input id="fCollege" name="college" type="text" maxlength="100">
+          <small class="err" data-for="fCollege"></small>
+        </div>
+        <div class="field">
+          <label for="fEvent">Event</label>
+          <select id="fEvent" name="event"><option value="">Choose an event</option></select>
+          <small class="err" data-for="fEvent"></small>
+        </div>
+        <div class="field">
+          <label for="fMode">Participation</label>
+          <select id="fMode" name="mode">
+            <option>Solo</option>
+            <option>Team</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Confirm demo registration</button>
+      </form>
+
+      <div id="regResult" class="reg-result" role="status" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Spring Fest</strong> · IIT Kharagpur, West Bengal 721302
+    </div>
+    <div class="footer-links">
+      <a href="mailto:info@springfest.in">info@springfest.in</a>
+      <a href="https://www.facebook.com/springfest.iitkgp" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/iitkgp.springfest/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://x.com/springfest_kgp" target="_blank" rel="noopener">X</a>
+      <a href="https://www.youtube.com/c/SpringFestForever" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.linkedin.com/company/spring-fest/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://springfest.in/" target="_blank" rel="noopener">Official site</a>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <button id="toTop" class="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+</body>
+</html>
